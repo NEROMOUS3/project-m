@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Source.Code.Gameplay.Player
 {
@@ -8,19 +7,18 @@ namespace Source.Code.Gameplay.Player
        [Header("Components References")]
        [SerializeField] private PlayerMovementComponent _movementComponentReference;
        [SerializeField] private PlayerViewComponent _viewComponentReference;
-       [SerializeField] private PlayerWeaponComponent _weaponComponent;
-       [Header("Input References")]
-       [SerializeField] private InputActionReference _viewInputAction;
-       [SerializeField] private InputActionReference _motionInputAction;
-       [SerializeField] private InputActionReference _jumpInputAction;
+       [SerializeField] private PlayerWeaponComponent _weaponComponentReference;
+
+       [Header("Input References")] 
+       [SerializeField] private PlayerInputReferences _inputReferences;
        
        private IMovementComponent _movementComponent;
        private IViewComponent _viewComponent;
+       private IWeaponComponent _weaponComponent;
        
        private void Awake()
        {
            Initialize();
-           Application.targetFrameRate = 300;
        }
        
        private void Initialize()
@@ -28,20 +26,24 @@ namespace Source.Code.Gameplay.Player
            if (_viewComponentReference != null)
            {
                _viewComponent = _viewComponentReference;
-               _viewComponent.Setup(_viewInputAction);
+               _viewComponent.Setup(_inputReferences.ViewInputAction);
            }
            if (_movementComponentReference != null)
            {
                _movementComponent = _movementComponentReference;
-               _movementComponent.Setup(_motionInputAction, _jumpInputAction);
+               _movementComponent.Setup(_inputReferences.MotionInputAction, _inputReferences.JumpInputAction);
+           }
+           
+           if (_weaponComponentReference != null)
+           {
+               _weaponComponent = _weaponComponentReference;
+               _weaponComponent.Setup(_inputReferences.PrimaryWeaponAction, _inputReferences.SecondaryWeaponAction, _inputReferences.ReloadWeaponAction);
            }
        }
 
        private void OnEnable()
        {
-           _viewInputAction.action.Enable();
-           _motionInputAction.action.Enable();
-           _jumpInputAction.action.Enable();
+           EnableInputActions();
           
            _viewComponent?.Enable();
            _movementComponent?.Enable();
@@ -49,12 +51,30 @@ namespace Source.Code.Gameplay.Player
 
        private void OnDisable()
        {
-           _viewInputAction.action.Disable();
-           _motionInputAction.action.Disable();
-           _jumpInputAction.action.Disable();
+           DisableInputActions();
            
            _viewComponent?.Disable();
            _movementComponent?.Disable();
+       }
+       
+       private void EnableInputActions()
+       {
+           _inputReferences.ViewInputAction.action.Enable();
+           _inputReferences.MotionInputAction.action.Enable();
+           _inputReferences.JumpInputAction.action.Enable();
+           _inputReferences.PrimaryWeaponAction.action.Enable();
+           _inputReferences.SecondaryWeaponAction.action.Enable();
+           _inputReferences.ReloadWeaponAction.action.Enable();
+       }
+       
+       private void DisableInputActions()
+       {
+           _inputReferences.ViewInputAction.action.Disable();
+           _inputReferences.MotionInputAction.action.Disable();
+           _inputReferences.JumpInputAction.action.Disable();
+           _inputReferences.PrimaryWeaponAction.action.Disable();
+           _inputReferences.SecondaryWeaponAction.action.Disable();
+           _inputReferences.ReloadWeaponAction.action.Disable();
        }
     }
 }
