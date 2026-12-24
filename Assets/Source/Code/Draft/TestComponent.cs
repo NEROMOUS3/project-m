@@ -1,4 +1,6 @@
+using Source.Code.Core.Attributes;
 using Source.Code.Core.Components;
+using Source.Code.Core.Console;
 using Source.Code.Core.Services;
 using UnityEngine;
 
@@ -6,9 +8,15 @@ namespace Source.Code.Draft
 {
     public class TestComponent: GameEntity
     {
+        [ConsoleField("testField")] [ReadOnlyField] [SerializeField] private int _testField = 10;
+        
         protected override void Awake()
         {
-            EntityLifecycleTest();
+            //EntityLifecycleTest();
+            Debug.Log("Before console command = "+_testField);
+            ConsolePrivateFieldChange();
+            Debug.Log("After console command = "+_testField);
+            
         }
 
         private void EntityLifecycleTest()
@@ -36,6 +44,18 @@ namespace Source.Code.Draft
             Debug.Log("is alive = " + testEntity.IsAlive);
             Debug.Log(GameEntityRegistry.TryGet(customIdForTest, out var  bds_1).ToString());
             Debug.Log(GameEntityRegistry.TryGet(guid, out var bds_2).ToString());
+        }
+
+        private void ConsolePrivateFieldChange()
+        {
+            var customId = "consoleTestEntity";
+            var consoleField = "testField";
+            this.CustomID = customId;
+            if(GameEntityRegistry.TryGet(customId, out var entity))
+            {
+                var resolver = new ConsoleFieldResolver();
+                resolver.TrySetField(entity, consoleField, "12");
+            }
         }
     }
 }

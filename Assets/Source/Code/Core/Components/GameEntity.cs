@@ -57,7 +57,6 @@ namespace Source.Code.Core.Components
 
         private void UnregisterEntity()
         {
-            Debug.Log("UNREGISTER");
             GameEntityRegistry.Unregister(this);
             if (!ValidateLine(CustomID)) return;
             GameEntityRegistry.UnregisterByCustomId(this);
@@ -65,6 +64,7 @@ namespace Source.Code.Core.Components
 
         private void SetCustomId(string customId)
         {
+            
             if (!ValidateLine(customId))
             {
                 Debug.Log($"Custom id = {customId} is not valid!");
