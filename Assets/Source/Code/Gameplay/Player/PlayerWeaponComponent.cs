@@ -60,9 +60,7 @@ namespace Source.Code.Gameplay.Player
                 _viewPoint.forward
             );
 
-            Vector3 targetPoint;
-
-            targetPoint = Physics.Raycast(ray, out var hit, _maxTargetDistance) ? hit.point : ray.GetPoint(_maxTargetDistance);
+            var targetPoint = Physics.Raycast(ray, out var hit, _maxTargetDistance) ? hit.point : ray.GetPoint(_maxTargetDistance);
             
             return targetPoint;
         }
