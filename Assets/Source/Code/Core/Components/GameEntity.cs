@@ -80,6 +80,7 @@ namespace Source.Code.Core.Components
             {
                 Debug.Log(
                     $"Custom id = {customId} already registered on object with name = {registeredInstance.transform.name} and id ={registeredInstance.EntityId}");
+                return;
             }
 
             if (GameEntityRegistry.TryGet(CustomID, out var entity))

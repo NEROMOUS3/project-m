@@ -1620,8 +1620,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57494dc4b1e8c964e9130db1f1df7a64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Source.Code.Draft.TestComponent
-  _guid: 
-  _customID: 
+  _currentGuid: 
+  _currentCustomID: 
+  _testField: 10
 --- !u!4 &664747515
 Transform:
   m_ObjectHideFlags: 0
